@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Sons du combat</title>
+<meta name="claude:search" content="Page d'écoute des sons d'un jeu de duel à l'épée : chaque effet (épée, parade, coup de pied, roulade, cris, rires) propose deux à quatre candidats dessinés en forme d'onde. On clique pour écouter, on garde ceux qui plaisent, puis on copie la liste des choix. Fond rouge sombre. Autres noms : soundboard, casting de sons.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600&family=Grenze:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#3b0c12;--deep:#26070b;--ink:#f3ece6;--dim:#d9bdb8;--steel:#b9d3de;--red:#6d1a22}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 Grenze,Georgia,serif;overflow-x:clip;padding-bottom:96px}
+header,main{max-width:1240px;margin:auto;padding:28px max(4vw,16px) 0}
+h1,h2{font-family:"Grenze Gotisch",Grenze,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,52px)}h2{font-size:30px}
+p{margin:6px 0 0;max-width:65ch;color:var(--dim)}
+section{padding:22px 0;border-top:1px solid var(--red);display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px 28px}
+header+main{padding-top:24px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.c{background:var(--deep);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.c.k{outline:3px solid var(--steel)}
+button{font:600 17px/1.2 Grenze,Georgia,serif;color:inherit;border:0;cursor:pointer;min-height:44px}
+button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.p{background:none;padding:12px 12px 8px;text-align:left;width:100%}
+.p:hover{background:var(--red)}
+.p svg{display:block;width:100%;height:58px;margin-top:8px;fill:var(--dim)}.on svg{fill:var(--steel)}
+small{display:block;font-size:14px;line-height:1.3;color:var(--dim);padding:0 12px 10px;flex:1;overflow-wrap:anywhere}
+.g{background:var(--red)}.k .g{background:var(--steel);color:#17252b}
+footer{position:fixed;inset:auto 0 0;background:var(--deep);border-top:1px solid var(--red);padding:10px max(4vw,16px);display:flex;gap:12px;align-items:center;justify-content:space-between}
+#copy{background:var(--steel);color:#17252b;padding:0 20px;border-radius:6px}
+textarea{width:100%;height:180px;font:16px/1.4 Grenze,Georgia,serif;background:var(--deep);color:var(--ink);border:1px solid var(--steel);padding:10px}
+a{color:var(--steel)}
+@media(max-width:700px){section{grid-template-columns:1fr}.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<header><h1>Sons du combat</h1>
+<p>Cliquez sur une onde pour écouter, puis gardez les sons qui vous plaisent. Vous pouvez en garder plusieurs par effet : le jeu les alternera. Quand vous avez fini, copiez vos choix et collez-les dans la discussion.</p></header>
+<main id="m"></main>
+<main><h2>Origine des sons</h2><p>Tous sont en licence CC0 : utilisables librement, même dans un jeu vendu. Banques : <a href="https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes">StarNinjas</a> (épée), <a href="https://opengameart.org/content/male-gruntyelling-sounds">HaelDB</a> (voix), <a href="https://opengameart.org/content/evil-laughs-pack">Eldritch Grim</a>, <a href="https://opengameart.org/content/demon-voice">Tim Rockk</a> et <a href="https://opengameart.org/content/witch-cackle">AntumDeluge</a> (rires), <a href="https://kenney.nl/assets/impact-sounds">Kenney, Impact Sounds</a> et <a href="https://kenney.nl/assets/rpg-audio">Kenney, RPG Audio</a>. Les volumes ont été égalisés et les silences coupés. Un « + » signale un montage de plusieurs sons.</p><div id="t"></div></main>
+<footer><span id="n" role="status"></span><button id="copy">Copier mes choix</button></footer>
+<script>{
+const D=/*DATA*/,KEY='sons-combat-1',$=i=>document.getElementById(i);
+let keep=new Set();try{keep=new Set(JSON.parse(localStorage.getItem(KEY))||[])}catch(e){}
+$('m').innerHTML=D.map(e=>`<section><div><h2>${e.t}</h2><p>${e.u}</p></div><div class="row">${e.c.map((c,i)=>`<div class="c" data-id="${e.id}:${c.f}"><button class="p" data-e="${e.id}" data-i="${i}" aria-label="Écouter ${e.t}, ${c.n}">${c.n}<svg viewBox="0 0 192 58" preserveAspectRatio="none" aria-hidden="true">${c.p.map((v,x)=>{const h=Math.max(2,v*62);return `<rect x="${x*4}" y="${29-h/2}" width="2.6" height="${h}"/>`}).join('')}</svg></button><small>${c.f}<br>${c.b}, ${String(c.s).replace('.',',')} s</small><button class="g" aria-pressed="false">Garder</button></div>`).join('')}</div></section>`).join('');
+const paint=()=>{document.querySelectorAll('.c').forEach(c=>{const k=keep.has(c.dataset.id),g=c.querySelector('.g');c.classList.toggle('k',k);g.textContent=k?'Gardé':'Garder';g.setAttribute('aria-pressed',k)});
+const d=D.filter(e=>e.c.some(c=>keep.has(e.id+':'+c.f))).length;$('n').textContent=`${d} effet${d>1?'s':''} sur ${D.length} choisi${d>1?'s':''}`};
+let cur;
+document.addEventListener('click',ev=>{const p=ev.target.closest('.p'),g=ev.target.closest('.g');
+if(p){if(cur){cur.pause();cur.b.classList.remove('on')}
+const a=new Audio('data:audio/mpeg;base64,'+D.find(e=>e.id===p.dataset.e).c[p.dataset.i].a);a.b=p;cur=a;p.classList.add('on');a.onended=()=>p.classList.remove('on');a.play().catch(()=>p.classList.remove('on'))}
+if(g){const id=g.parentNode.dataset.id;keep.has(id)?keep.delete(id):keep.add(id);try{localStorage.setItem(KEY,JSON.stringify([...keep]))}catch(e){}paint()}});
+$('copy').onclick=async()=>{const s='Mes choix de sons :\n'+D.map(e=>`- ${e.t} : ${e.c.filter(c=>keep.has(e.id+':'+c.f)).map(c=>`${c.n} (${c.f})`).join(' ; ')||'aucun'}`).join('\n');
+try{await navigator.clipboard.writeText(s);$('copy').textContent='Copié'}catch(e){$('t').innerHTML='<p>Copie automatique refusée. Copiez ce texte :</p><textarea readonly id="x" aria-label="Mes choix"></textarea>';$('x').value=s;$('x').scrollIntoView();$('x').select()}
+setTimeout(()=>$('copy').textContent='Copier mes choix',2500)};
+paint()}</script></body></html>

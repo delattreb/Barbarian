@@ -1,0 +1,29 @@
+# exécutable et correctifs d'envoi : jamais dans le dépôt
+*.exe
+*.pck
+/godot/jeu/
+*.part[0-9]*
+/envoi*/
+patch-*.bin
+
+# Godot
+.godot/
+/shots/
+/combat.csv
+/roule.csv
+
+# calculs intermédiaires
+__pycache__/
+*.exr
+*.tar
+*.npz
+*.log
+/source/makehuman/
+/source/combattants/**/*.png
+/source/decors/out*/
+/source/decors/site/
+/source/decors/feu*
+!/source/decors/feu.py
+/source/interface/parts/
+/source/interface/mj/
+/source/interface/*.png
